@@ -1,0 +1,31 @@
+{
+  "schema": "glaciereq.proof-receipt.v1",
+  "repository": "GlacierEQ/qdrant-collection-quorum-guard",
+  "source_sha": "6fd2e966d2d5a470fb9681b6a653fc9d23a4448371c3446a364517abc0b8db49",
+  "proof_id": "elite-qdrant-collection-quorum-guard-1786356681",
+  "environment": {
+    "python": "/Users/kcbflux/.local/bin/python3.11",
+    "PYTHONPATH": "/Users/kcbflux/GlacierEQ_Swarm/job-app/repos/qdrant-collection-quorum-guard:/Users/kcbflux/GlacierEQ_Swarm/job-app/repos/qdrant-collection-quorum-guard/src",
+    "entry": "unittest"
+  },
+  "tests": [
+    "/Users/kcbflux/.local/bin/python3.11 -m unittest discover -s tests -v (x2)"
+  ],
+  "adversarial_tests": [
+    "tests/test_adversarial.py"
+  ],
+  "runtime": {
+    "operate": "scripts/operate.py (x2)",
+    "dual_run_ok": true,
+    "proof_dual_run_ok": true
+  },
+  "result": "PASS",
+  "limitations": [
+    "not production deployed",
+    "reference implementation only"
+  ],
+  "timestamp": "2026-08-10T10:11Z",
+  "artifact_hashes": {
+    "operability_receipt": "b868d39ca1d62454428091e798fcc9d44e62a6d10e0454ddcd36b7fbc3cb9c0a"
+  }
+}

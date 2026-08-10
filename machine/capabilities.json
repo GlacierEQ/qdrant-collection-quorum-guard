@@ -1,0 +1,12 @@
+{
+  "schema": "glaciereq.repo-capabilities.v1",
+  "repository": "GlacierEQ/qdrant-collection-quorum-guard",
+  "capabilities": [
+    {
+      "id": "collection-quorum-guard",
+      "name": "Collection Quorum Guard",
+      "status": "SCAFFOLD",
+      "module": "src/collection_quorum_guard.py"
+    }
+  ]
+}
