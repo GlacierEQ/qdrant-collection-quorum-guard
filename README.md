@@ -2,49 +2,26 @@
 
 Independent GlacierEQ portfolio exhibit aligned to **Qdrant** operating themes.
 
-> **Not affiliated.** This repository is not affiliated with, endorsed by, employed by, or deployed at Qdrant.
-> No proprietary access, production deployment, customer impact, or company partnership is claimed.
+> **Not affiliated.** This repository is not affiliated with, endorsed by, employed by, or deployed at Qdrant. No proprietary access, production deployment, customer impact, or company partnership is claimed.
 
-## Bottleneck (GlacierEQ hypothesis)
+## Implemented mechanism
 
-Vector collection mutations need quorum/consistency receipts before agents treat state as final.
+`CollectionQuorumGuard` admits reads and writes from explicit replica health and applied-index state.
 
-**Brick wall:** Silent success without receipts; affiliation or production claims without evidence.
+- writes require the declared healthy write quorum;
+- ordinary reads require the declared read quorum;
+- degraded reads must be explicitly requested;
+- degraded reads may use one healthy replica only when its applied index is within the configured staleness bound;
+- replica identities and indexes are validated;
+- deterministic receipts identify the exact participating replicas and degraded-state decision.
 
-**Observed public pressure (snapshot hypothesis):** Public market pressure toward AI-enabled products and operators (hypothesis only).
+## Proof surface
 
-## Innovation mechanism
+- `src/collection_quorum_guard.py` — quorum/degraded-read mechanism
+- `tests/test_collection_quorum_guard.py` — write loss, read loss, degraded freshness, deterministic participant tests
+- `scripts/operate.py` — direct write-quorum execution
+- `.github/workflows/tests.yml` — pytest + operate CI
 
-**Collection Quorum Guard** — Require write quorum receipts and watermark validation before success is returned to callers.
+## Current boundary
 
-## Target roles
-
-- Applied AI Systems Engineer
-- Forward-Deployed Engineer
-
-## Application move
-
-Lead with a small, inspectable Collection Quorum Guard exhibit and explicit non-affiliation boundary.
-
-## Current scaffold state
-
-This leaf is a **scaffold**: contracts, tests, and a stub mechanism exist so another engineer/AI can fill production-grade code without inventing company affiliation.
-
-| Surface | Path |
-|---------|------|
-| Mechanism stub | `src/collection_quorum_guard.py` |
-| Operate entry | `scripts/operate.py` |
-| Contract tests | `tests/` |
-| Target contract | `machine/target-contract.json` |
-| **AI fill-in brief** | **`DEV_UP_INSTRUCTIONS.md`** |
-| Issue contract | `ISSUE_CONTRACT.md` |
-
-## Non-claims
-
-- No Qdrant employment, endorsement, proprietary data, or production use
-- No customer, revenue, latency, or scale claims without separate receipts
-- Scaffold tests define **intended behavior**, not verified production excellence
-
-## Next gate
-
-Implement mechanism + positive tests + operate receipt.
+This is a deterministic reference model using synthetic replica state. It does not inspect or modify a Qdrant cluster. The next gate is replay against a disposable multi-node deployment and real collection consistency settings.
