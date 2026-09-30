@@ -4,12 +4,12 @@
   "source_sha": "6fd2e966d2d5a470fb9681b6a653fc9d23a4448371c3446a364517abc0b8db49",
   "proof_id": "elite-qdrant-collection-quorum-guard-1786356681",
   "environment": {
-    "python": "/Users/kcbflux/.local/bin/python3.11",
-    "PYTHONPATH": "/Users/kcbflux/GlacierEQ_Swarm/job-app/repos/qdrant-collection-quorum-guard:/Users/kcbflux/GlacierEQ_Swarm/job-app/repos/qdrant-collection-quorum-guard/src",
+    "python": "${HOME}/.local/bin/python3.11",
+    "PYTHONPATH": "${HOME}/GlacierEQ_Swarm/job-app/repos/qdrant-collection-quorum-guard:${HOME}/GlacierEQ_Swarm/job-app/repos/qdrant-collection-quorum-guard/src",
     "entry": "unittest"
   },
   "tests": [
-    "/Users/kcbflux/.local/bin/python3.11 -m unittest discover -s tests -v (x2)"
+    "${HOME}/.local/bin/python3.11 -m unittest discover -s tests -v (x2)"
   ],
   "adversarial_tests": [
     "tests/test_adversarial.py"
